@@ -1,0 +1,14 @@
+<header class="bn-header"
+        data-sly-use.languageSwitch="com.birdnest.market.aem.common.models.LanguageSwitch">
+    <div class="bn-inner">
+        <p class="bn-brand">${'birdnest.brand' @ i18n, locale=currentPage.language.toString}</p>
+        <nav class="bn-lang" data-sly-test="${languageSwitch.languages.size > 1}"
+             aria-label="${'birdnest.header.language' @ i18n, locale=currentPage.language.toString}">
+            <!--/* Safari drops the list role of a list without bullets, so the role is explicit. */-->
+            <ul role="list" data-sly-list.entry="${languageSwitch.languages}">
+                <li><a href="${entry.link}" lang="${entry.language}" hreflang="${entry.language}"
+                       aria-current="${entry.current ? 'true' : ''}">${entry.name}</a></li>
+            </ul>
+        </nav>
+    </div>
+</header>

@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+  <modelVersion>4.0.0</modelVersion>
+  <parent>
+    <groupId>com.birdnest.market.aem</groupId>
+    <artifactId>birdnest-market-aem65</artifactId>
+    <version>0.0.1-SNAPSHOT</version>
+    <relativePath>../../pom.xml</relativePath>
+  </parent>
+  <artifactId>aem-admin-portal.ui.tests</artifactId>
+  <packaging>pom</packaging>
+  <name>Birdnest Market - Admin portal - UI tests</name>
+  <!-- Without this profile, the module does nothing. The tests need the deployed site. -->
+  <profiles>
+    <profile>
+      <id>ui-tests</id>
+      <build>
+        <plugins>
+          <plugin>
+            <groupId>com.github.eirslett</groupId>
+            <artifactId>frontend-maven-plugin</artifactId>
+            <executions>
+              <!-- Replaces the "npm run build" step of the parent. -->
+              <execution>
+                <id>npm-run-build</id>
+                <configuration>
+                  <arguments>run install-browser</arguments>
+                </configuration>
+              </execution>
+              <execution>
+                <id>npm-test</id>
+                <phase>integration-test</phase>
+                <goals>
+                  <goal>npm</goal>
+                </goals>
+                <configuration>
+                  <arguments>test</arguments>
+                </configuration>
+              </execution>
+            </executions>
+          </plugin>
+        </plugins>
+      </build>
+    </profile>
+  </profiles>
+</project>

@@ -1,0 +1,22 @@
+# Maven and frontend builds
+target/
+node/
+node_modules/
+dist/
+**/ui.apps/**/clientlibs/site/site.js
+**/ui.apps/**/clientlibs/site/site.css
+
+# Playwright results
+test-results/
+playwright-report/
+blob-report/
+
+# IDE
+.idea/
+*.iml
+.vscode/
+.settings/
+.project
+.classpath
+.factorypath
+.vlt

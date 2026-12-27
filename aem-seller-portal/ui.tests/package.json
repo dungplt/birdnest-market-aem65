@@ -1,0 +1,11 @@
+{
+  "name": "aem-seller-portal.ui.tests",
+  "private": true,
+  "scripts": {
+    "install-browser": "playwright install chromium",
+    "test": "playwright test"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.66.1"
+  }
+}

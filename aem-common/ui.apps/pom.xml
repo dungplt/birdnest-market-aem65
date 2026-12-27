@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+  <modelVersion>4.0.0</modelVersion>
+  <parent>
+    <groupId>com.birdnest.market.aem</groupId>
+    <artifactId>birdnest-market-aem65</artifactId>
+    <version>0.0.1-SNAPSHOT</version>
+    <relativePath>../../pom.xml</relativePath>
+  </parent>
+  <artifactId>aem-common.ui.apps</artifactId>
+  <packaging>content-package</packaging>
+  <name>Birdnest Market - Common UI Apps</name>
+  <build>
+    <plugins>
+      <plugin>
+        <groupId>org.apache.jackrabbit</groupId>
+        <artifactId>filevault-package-maven-plugin</artifactId>
+        <configuration>
+          <packageType>application</packageType>
+          <repositoryStructurePackages>
+            <repositoryStructurePackage>
+              <groupId>com.birdnest.market.aem</groupId>
+              <artifactId>aem-common.ui.apps.structure</artifactId>
+            </repositoryStructurePackage>
+          </repositoryStructurePackages>
+          <!-- Core WCM Components are installed on the author. This package does not embed them. -->
+          <dependencies>
+            <dependency>
+              <groupId>com.adobe.cq</groupId>
+              <artifactId>core.wcm.components.content</artifactId>
+              <version>[${core.wcm.components.version},3)</version>
+            </dependency>
+          </dependencies>
+        </configuration>
+      </plugin>
+      <plugin>
+        <groupId>org.apache.sling</groupId>
+        <artifactId>htl-maven-plugin</artifactId>
+      </plugin>
+    </plugins>
+  </build>
+  <dependencies>
+    <!-- Builds the frontend first. -->
+    <dependency>
+      <groupId>com.birdnest.market.aem</groupId>
+      <artifactId>aem-common.ui.frontend</artifactId>
+      <version>${project.version}</version>
+      <type>pom</type>
+    </dependency>
+    <dependency>
+      <groupId>com.birdnest.market.aem</groupId>
+      <artifactId>aem-common.ui.apps.structure</artifactId>
+      <version>${project.version}</version>
+      <type>zip</type>
+    </dependency>
+    <dependency>
+      <groupId>com.adobe.cq</groupId>
+      <artifactId>core.wcm.components.content</artifactId>
+      <type>zip</type>
+    </dependency>
+  </dependencies>
+</project>
