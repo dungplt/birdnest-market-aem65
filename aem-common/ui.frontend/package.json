@@ -1,0 +1,10 @@
+{
+  "name": "aem-common.ui.frontend",
+  "private": true,
+  "scripts": {
+    "build": "esbuild src/site.ts src/site.css --bundle --minify --target=es2019,chrome109,safari15 --outdir=../ui.apps/src/main/content/jcr_root/apps/birdnest-common/clientlibs/site"
+  },
+  "devDependencies": {
+    "esbuild": "0.28.2"
+  }
+}

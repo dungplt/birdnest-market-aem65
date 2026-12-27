@@ -1,0 +1,86 @@
+:root {
+  --bn-text: #1f1a14;
+  --bn-accent: #6b4200;
+  --bn-surface: #fbf7f0;
+  --bn-border: #e3d8c5;
+  --bn-width: 60rem;
+}
+
+body {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  margin: 0;
+  color: var(--bn-text);
+  font-family: system-ui, "Segoe UI", Roboto, sans-serif;
+  line-height: 1.5;
+}
+
+a {
+  color: var(--bn-accent);
+}
+
+a:focus-visible {
+  outline: 3px solid var(--bn-accent);
+  outline-offset: 2px;
+}
+
+.bn-header,
+.bn-footer {
+  background: var(--bn-surface);
+}
+
+.bn-header {
+  border-bottom: 1px solid var(--bn-border);
+}
+
+.bn-footer {
+  border-top: 1px solid var(--bn-border);
+  font-size: 0.875rem;
+}
+
+.bn-inner,
+.bn-main {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: var(--bn-width);
+  margin: 0 auto;
+  padding: 1rem;
+}
+
+.bn-header .bn-inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+}
+
+.bn-brand {
+  margin: 0;
+  color: var(--bn-accent);
+  font-size: 1.25rem;
+  font-weight: 700;
+}
+
+.bn-lang ul {
+  display: flex;
+  gap: 1rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.bn-lang a {
+  display: inline-block;
+  padding: 0.25rem 0;
+}
+
+.bn-lang a[aria-current="true"] {
+  font-weight: 700;
+  text-decoration-thickness: 3px;
+}
+
+.bn-main {
+  flex: 1;
+}

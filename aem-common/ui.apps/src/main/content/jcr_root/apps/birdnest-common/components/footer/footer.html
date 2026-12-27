@@ -1,0 +1,7 @@
+<!--/* GregorianCalendar gives the current date, so the footer needs no model. */-->
+<footer class="bn-footer" data-sly-use.now="java.util.GregorianCalendar">
+    <div class="bn-inner">
+        &copy; ${'yyyy' @ format=now.time}
+        ${'birdnest.footer.copyright' @ i18n, locale=currentPage.language.toString}
+    </div>
+</footer>

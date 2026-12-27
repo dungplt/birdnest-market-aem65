@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<workspaceFilter version="1.0">
+  <!-- Templates belong to the code. A deploy does not overwrite a page that exists. -->
+  <filter root="/conf/birdnest-seller-portal" mode="replace"/>
+  <filter root="/content/birdnest-seller-portal" mode="merge"/>
+</workspaceFilter>

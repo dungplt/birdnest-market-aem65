@@ -1,0 +1,8 @@
+<sly data-sly-resource="${'header' @ resourceType='birdnest-common/components/header', decoration=false}"></sly>
+<main id="main" class="bn-main">
+    <h1>${currentPage.title || currentPage.name}</h1>
+    <sly data-sly-use.templatedContainer="com.day.cq.wcm.foundation.TemplatedContainer"
+         data-sly-repeat.child="${templatedContainer.structureResources}"
+         data-sly-resource="${child.path @ resourceType=child.resourceType, decorationTagName='div'}"></sly>
+</main>
+<sly data-sly-resource="${'footer' @ resourceType='birdnest-common/components/footer', decoration=false}"></sly>

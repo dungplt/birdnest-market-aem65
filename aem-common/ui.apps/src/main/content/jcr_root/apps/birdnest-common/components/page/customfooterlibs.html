@@ -1,0 +1,6 @@
+<sly data-sly-use.clientlib="core/wcm/components/commons/v1/templates/clientlib.html">
+    <sly data-sly-call="${clientlib.js @ categories='birdnest-common.site'}"></sly>
+    <!--/* A site page component adds its own category with the property siteClientlib. */-->
+    <sly data-sly-test="${component.properties.siteClientlib}"
+         data-sly-call="${clientlib.js @ categories=component.properties.siteClientlib}"></sly>
+</sly>
