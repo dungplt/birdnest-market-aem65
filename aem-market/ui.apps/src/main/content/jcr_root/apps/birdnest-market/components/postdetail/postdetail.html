@@ -1,0 +1,33 @@
+<div class="bn-postdetail" data-sly-use.pages="com.birdnest.market.aem.market.models.MarketPages"
+     data-sly-use.states="../postlist/states.html"
+     data-sly-set.language="${currentPage.language.toString}"
+     data-bn="postdetail" data-state="loading"
+     data-store-url="${pages.storeLink}">
+    <sly data-sly-call="${states.messages @ language=language, listLink=pages.postsLink}"></sly>
+    <article class="bn-detail" data-bn-view hidden>
+        <div class="bn-photo" data-field="photo"><span>${'market.card.noPhoto' @ i18n, locale=language}</span></div>
+        <div>
+            <p class="bn-tags" data-field="tags" hidden></p>
+            <p class="bn-out" data-field="off" hidden>${'market.detail.notForSale' @ i18n, locale=language}</p>
+            <p class="bn-out" data-field="out" hidden>${'market.card.outOfStock' @ i18n, locale=language}</p>
+            <dl class="bn-facts">
+                <div><dt>${'market.detail.price' @ i18n, locale=language}</dt><dd data-field="price"></dd></div>
+                <div><dt>${'market.filters.type' @ i18n, locale=language}</dt>
+                    <dd data-field="type"
+                        data-raw-nest="${'market.nav.raw' @ i18n, locale=language}"
+                        data-cleaned-nest="${'market.nav.cleaned' @ i18n, locale=language}"></dd></div>
+                <div data-field="stock"><dt>${'market.detail.quantity' @ i18n, locale=language}</dt><dd data-field="quantity"></dd></div>
+                <div><dt>${'market.detail.seller' @ i18n, locale=language}</dt>
+                    <dd>
+                        <span data-field="seller"></span>
+                        <span data-field="place"></span>
+                        <a data-field="store">${'market.detail.viewStore' @ i18n, locale=language}</a>
+                    </dd></div>
+            </dl>
+        </div>
+        <section data-field="about">
+            <h2>${'market.detail.description' @ i18n, locale=language}</h2>
+            <p class="bn-description" data-field="description"></p>
+        </section>
+    </article>
+</div>

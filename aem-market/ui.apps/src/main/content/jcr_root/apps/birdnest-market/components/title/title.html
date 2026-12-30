@@ -1,0 +1,4 @@
+<!--/* The Core title in the color of the author. HTL removes a value that is not a plain CSS value. */-->
+<sly data-sly-test.color="${properties.color}"><div style="color:${color @ context='styleToken'}"
+    data-sly-include="/apps/core/wcm/components/title/v3/title/title.html"></div></sly>
+<sly data-sly-test="${!color}" data-sly-include="/apps/core/wcm/components/title/v3/title/title.html"></sly>

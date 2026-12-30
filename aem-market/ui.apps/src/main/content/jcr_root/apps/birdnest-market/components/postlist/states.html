@@ -1,0 +1,19 @@
+<!--/* The messages of a part that loads data. The browser shows the one of the current state. */-->
+<template data-sly-template.messages="${@ language, listLink}">
+    <div class="bn-status" role="status" tabindex="-1">
+        <p data-bn-message="loading">${'market.state.loading' @ i18n, locale=language}</p>
+        <!--/* Only for a screen reader: the content itself shows that it is there. */-->
+        <p data-bn-message="ready" hidden>${'market.state.ready' @ i18n, locale=language}</p>
+        <p data-bn-message="empty" hidden>${'market.state.empty' @ i18n, locale=language}</p>
+        <p data-bn-message="notfound" hidden>${'market.state.notFound' @ i18n, locale=language}</p>
+        <div data-bn-message="invalid" hidden>
+            <p>${'market.state.invalid' @ i18n, locale=language}</p>
+            <p><a data-bn-reset href="${listLink}">${'market.all' @ i18n, locale=language}</a></p>
+        </div>
+        <div data-bn-message="error" hidden>
+            <p>${'market.state.error' @ i18n, locale=language}</p>
+            <p><button class="bn-button" type="button"
+                       data-bn-retry>${'market.state.retry' @ i18n, locale=language}</button></p>
+        </div>
+    </div>
+</template>

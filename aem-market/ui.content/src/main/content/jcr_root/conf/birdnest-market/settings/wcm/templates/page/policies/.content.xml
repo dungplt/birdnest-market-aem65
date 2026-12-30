@@ -5,5 +5,37 @@
   <jcr:content
       jcr:primaryType="nt:unstructured"
       sling:resourceType="wcm/core/components/policies/mappings"
-      cq:policy="birdnest-market/components/page/policy"/>
+      cq:policy="birdnest-market/components/page/policy">
+    <root
+        jcr:primaryType="nt:unstructured"
+        cq:policy="birdnest-market/components/container/policy"
+        sling:resourceType="wcm/core/components/policies/mapping">
+      <birdnest-market jcr:primaryType="nt:unstructured">
+        <components jcr:primaryType="nt:unstructured">
+          <carousel
+              jcr:primaryType="nt:unstructured"
+              cq:policy="birdnest-market/components/carousel/policy"
+              sling:resourceType="wcm/core/components/policies/mapping"/>
+          <title
+              jcr:primaryType="nt:unstructured"
+              cq:policy="birdnest-market/components/title/policy"
+              sling:resourceType="wcm/core/components/policies/mapping"/>
+        </components>
+      </birdnest-market>
+      <core jcr:primaryType="nt:unstructured">
+        <wcm jcr:primaryType="nt:unstructured">
+          <components jcr:primaryType="nt:unstructured">
+            <container jcr:primaryType="nt:unstructured">
+              <v1 jcr:primaryType="nt:unstructured">
+                <container
+                    jcr:primaryType="nt:unstructured"
+                    cq:policy="birdnest-market/components/container/policy"
+                    sling:resourceType="wcm/core/components/policies/mapping"/>
+              </v1>
+            </container>
+          </components>
+        </wcm>
+      </core>
+    </root>
+  </jcr:content>
 </jcr:root>

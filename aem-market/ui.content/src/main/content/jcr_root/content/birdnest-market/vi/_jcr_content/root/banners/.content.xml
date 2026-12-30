@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<jcr:root xmlns:sling="http://sling.apache.org/jcr/sling/1.0" xmlns:cq="http://www.day.com/jcr/cq/1.0"
+    xmlns:jcr="http://www.jcp.org/jcr/1.0" xmlns:nt="http://www.jcp.org/jcr/nt/1.0"
+    jcr:primaryType="nt:unstructured"
+    sling:resourceType="birdnest-market/components/carousel"
+    accessibilityLabel="Quảng cáo"
+    accessibilityPrevious="Banner trước"
+    accessibilityNext="Banner sau"
+    accessibilityPause="Tạm dừng"
+    accessibilityPlay="Phát"
+    accessibilityTablist="Chọn banner">
+  <item_1
+      jcr:primaryType="nt:unstructured"
+      jcr:title="Yến sào từ người bán khắp Việt Nam"
+      sling:resourceType="birdnest-market/components/teaser"
+      actionsEnabled="true"
+      descriptionFromPage="false"
+      titleFromPage="false">
+    <actions jcr:primaryType="nt:unstructured">
+      <item0
+          jcr:primaryType="nt:unstructured"
+          text="Xem tất cả tin đăng"
+          link="/content/birdnest-market/vi/posts"/>
+    </actions>
+  </item_1>
+</jcr:root>

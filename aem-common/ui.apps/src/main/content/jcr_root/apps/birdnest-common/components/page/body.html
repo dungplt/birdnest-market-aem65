@@ -1,5 +1,7 @@
-<sly data-sly-resource="${'header' @ resourceType='birdnest-common/components/header', decoration=false}"></sly>
-<main id="main" class="bn-main">
+<!--/* Included, not a resource: the header reads the properties of the page component. */-->
+<sly data-sly-include="/apps/birdnest-common/components/header/header.html"></sly>
+<main id="main" class="bn-main" data-sly-use.siteSettings="com.birdnest.market.aem.common.models.SiteSettings"
+      data-api-url="${siteSettings.apiUrl}">
     <h1>${currentPage.title || currentPage.name}</h1>
     <sly data-sly-use.templatedContainer="com.day.cq.wcm.foundation.TemplatedContainer"
          data-sly-repeat.child="${templatedContainer.structureResources}"
