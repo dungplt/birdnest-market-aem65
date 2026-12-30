@@ -1,12 +1,22 @@
 // The tests of one site. The spec file of each project passes its own test and expect, because
 // each project has its own copy of @playwright/test.
-import type { Expect, Page, TestType } from '@playwright/test';
+import type { BrowserContext, Expect, Page, TestType } from '@playwright/test';
 import { authorization } from './config';
 
 interface Site {
   path: string;
   enTitle: string;
   viTitle: string;
+}
+
+/** The author view of a visitor: the AEM login on each author request, and no edit mode. */
+export async function openAsVisitor(context: BrowserContext, baseURL: string) {
+  // Not httpCredentials: the author sends a browser to its login form, not a 401 challenge.
+  const author = new URL(baseURL).origin;
+  await context.route((url) => url.origin === author, (route) =>
+      route.continue({ headers: { ...route.request().headers(), authorization } }));
+  // The links of a page have no wcmmode parameter, so the cookie keeps the visitor view.
+  await context.addCookies([{ name: 'wcmmode', value: 'disabled', url: baseURL }]);
 }
 
 export function siteTests(test: TestType<any, any>, expect: Expect, site: Site) {
@@ -45,14 +55,7 @@ export function siteTests(test: TestType<any, any>, expect: Expect, site: Site) 
         .toHaveText(`© ${new Date().getFullYear()} ${text.brand}`);
   }
 
-  test.beforeEach(async ({ context, baseURL }) => {
-    // Not httpCredentials: the author sends a browser to its login form, not a 401 challenge.
-    const author = new URL(baseURL!).origin;
-    await context.route((url) => url.origin === author, (route) =>
-        route.continue({ headers: { ...route.request().headers(), authorization } }));
-    // The links of a page have no wcmmode parameter, so the cookie keeps the visitor view.
-    await context.addCookies([{ name: 'wcmmode', value: 'disabled', url: baseURL! }]);
-  });
+  test.beforeEach(({ context, baseURL }) => openAsVisitor(context, baseURL!));
 
   test('siteRootOpensEnglishHomePage', async ({ page }) => {
     const root = `${site.path}.html?wcmmode=disabled`;

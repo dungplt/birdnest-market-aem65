@@ -1,0 +1,19 @@
+<!--/* The search field of the search box and of the post list. Without JavaScript it is a plain field. */-->
+<template data-sly-template.field="${@ language, postLink}">
+    <div class="bn-field bn-search-field" data-bn-search data-post-url="${postLink}">
+        <label>
+            <span>${'market.search.label' @ i18n, locale=language}</span>
+            <input type="search" name="q" maxlength="100" autocomplete="off">
+        </label>
+        <!--/* Only for a screen reader: how many suggestions there are. */-->
+        <p class="bn-suggest-status" role="status"
+           data-text="${'market.search.suggestions' @ i18n, locale=language}"></p>
+        <div class="bn-suggest" data-bn-suggest hidden>
+            <p data-bn-suggest-title="posts">${'market.search.posts' @ i18n, locale=language}</p>
+            <p data-bn-suggest-title="recent">${'market.search.recent' @ i18n, locale=language}</p>
+            <ul role="listbox"></ul>
+            <button class="bn-suggest-clear" type="button"
+                    data-bn-clear>${'market.search.clear' @ i18n, locale=language}</button>
+        </div>
+    </div>
+</template>

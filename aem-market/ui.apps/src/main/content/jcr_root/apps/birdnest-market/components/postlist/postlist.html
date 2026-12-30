@@ -1,0 +1,83 @@
+<div class="bn-postlist" data-sly-use.pages="com.birdnest.market.aem.market.models.MarketPages"
+     data-sly-use.list="com.birdnest.market.aem.market.models.PostList"
+     data-sly-use.states="states.html"
+     data-sly-set.language="${currentPage.language.toString}"
+     data-sly-set.store="${properties.source == 'store'}"
+     data-sly-set.tools="${properties.showTools}"
+     data-bn="postlist" data-state="loading"
+     data-display="${properties.display || 'grid'}"
+     data-source="${store ? 'store' : 'all'}"
+     data-size="${list.size}"
+     data-tags="${list.tags}"
+     data-order="${properties.postOrder == 'PRIORITY' ? 'PRIORITY' : 'NEWEST'}"
+     data-fill="${properties.fillPosts ? 'true' : 'false'}"
+     data-desktop-posts="${list.desktopPosts}"
+     data-mobile-posts="${list.mobilePosts}"
+     style="--bn-desktop:${list.desktopColumns @ context='number'};--bn-mobile:${list.mobileColumns @ context='number'}"
+     data-tools="${tools ? 'true' : 'false'}"
+     data-post-url="${pages.postLink}">
+    <div data-sly-test="${store}" data-bn-store hidden>
+        <p data-field="place"></p>
+        <dl class="bn-facts">
+            <div><dt>${'market.store.joined' @ i18n, locale=language}</dt><dd data-field="joined"></dd></div>
+            <div><dt>${'market.store.posts' @ i18n, locale=language}</dt><dd data-field="count"></dd></div>
+        </dl>
+    </div>
+    <form class="bn-tools" method="get" data-sly-test="${tools}">
+        <input type="hidden" name="id" data-sly-test="${store}">
+        <sly data-sly-test="${!store}" data-sly-use.search="/apps/birdnest-market/components/searchbox/field.html"
+             data-sly-call="${search.field @ language=language, postLink=pages.postLink}"></sly>
+        <label class="bn-field">
+            <span>${'market.filters.type' @ i18n, locale=language}</span>
+            <select name="productCode">
+                <option value="">${'market.filters.allTypes' @ i18n, locale=language}</option>
+                <option value="RAW_NEST">${'market.nav.raw' @ i18n, locale=language}</option>
+                <option value="CLEANED_NEST">${'market.nav.cleaned' @ i18n, locale=language}</option>
+            </select>
+        </label>
+        <label class="bn-field" data-sly-test="${!store}">
+            <span>${'market.filters.province' @ i18n, locale=language}</span>
+            <select name="provinceCode">
+                <option value="">${'market.filters.allProvinces' @ i18n, locale=language}</option>
+            </select>
+        </label>
+        <label class="bn-field">
+            <span>${'market.filters.sort' @ i18n, locale=language}</span>
+            <select name="sort">
+                <option value="NEWEST">${'market.sort.newest' @ i18n, locale=language}</option>
+                <option value="PRICE_ASC">${'market.sort.priceAsc' @ i18n, locale=language}</option>
+                <option value="PRICE_DESC">${'market.sort.priceDesc' @ i18n, locale=language}</option>
+            </select>
+        </label>
+        <button class="bn-button" type="submit">${'market.filters.apply' @ i18n, locale=language}</button>
+    </form>
+    <sly data-sly-call="${states.messages @ language=language, listLink=store ? pages.storeLink : pages.postsLink}"></sly>
+    <div class="bn-scroll-buttons" data-sly-test="${properties.display == 'carousel'}" data-bn-view hidden>
+        <button class="bn-button" type="button" data-bn-scroll="-1"
+                aria-label="${'market.carousel.previous' @ i18n, locale=language}"><span aria-hidden="true">&#8249;</span></button>
+        <button class="bn-button" type="button" data-bn-scroll="1"
+                aria-label="${'market.carousel.next' @ i18n, locale=language}"><span aria-hidden="true">&#8250;</span></button>
+    </div>
+    <!--/* Safari drops the list role of a list without bullets, so the role is explicit. */-->
+    <ul class="bn-cards" role="list" data-bn-view hidden></ul>
+    <div class="bn-pager" data-bn-pager hidden>
+        <a data-bn-previous>${'market.pages.previous' @ i18n, locale=language}</a>
+        <span data-bn-position data-text="${'market.pages.position' @ i18n, locale=language}"></span>
+        <a data-bn-next>${'market.pages.next' @ i18n, locale=language}</a>
+    </div>
+    <p data-sly-test="${properties.showAllLink}"><a class="bn-button bn-all"
+            href="${list.buttonLink || pages.postsLink}">${properties.buttonText || 'market.all' @ i18n, locale=language}</a></p>
+    <template data-bn-card>
+        <li class="bn-card">
+            <a>
+                <span class="bn-photo" data-field="photo"><span>${'market.card.noPhoto' @ i18n, locale=language}</span></span>
+                <span class="bn-card-title" data-field="title"></span>
+                <span class="bn-tags" data-field="tags" hidden></span>
+                <span class="bn-card-price">${'market.card.from' @ i18n, locale=language} <span data-field="price"></span></span>
+                <span data-field="seller"></span>
+                <span data-field="place"></span>
+                <span class="bn-out" data-field="out" hidden>${'market.card.outOfStock' @ i18n, locale=language}</span>
+            </a>
+        </li>
+    </template>
+</div>

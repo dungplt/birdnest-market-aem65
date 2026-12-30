@@ -29,32 +29,6 @@
     <project.reporting.outputEncoding>UTF-8</project.reporting.outputEncoding>
   </properties>
 
-  <!-- content-package-maven-plugin is only in the Adobe repository. -->
-  <repositories>
-    <repository>
-      <id>adobe-public-releases</id>
-      <url>https://repo.adobe.com/nexus/content/groups/public</url>
-      <releases>
-        <updatePolicy>never</updatePolicy>
-      </releases>
-      <snapshots>
-        <enabled>false</enabled>
-      </snapshots>
-    </repository>
-  </repositories>
-  <pluginRepositories>
-    <pluginRepository>
-      <id>adobe-public-releases</id>
-      <url>https://repo.adobe.com/nexus/content/groups/public</url>
-      <releases>
-        <updatePolicy>never</updatePolicy>
-      </releases>
-      <snapshots>
-        <enabled>false</enabled>
-      </snapshots>
-    </pluginRepository>
-  </pluginRepositories>
-
   <dependencyManagement>
     <dependencies>
       <dependency>
@@ -81,6 +55,18 @@
         <groupId>org.osgi</groupId>
         <artifactId>org.osgi.annotation.versioning</artifactId>
         <version>1.1.0</version>
+        <scope>provided</scope>
+      </dependency>
+      <dependency>
+        <groupId>org.osgi</groupId>
+        <artifactId>org.osgi.service.component.annotations</artifactId>
+        <version>1.4.0</version>
+        <scope>provided</scope>
+      </dependency>
+      <dependency>
+        <groupId>org.osgi</groupId>
+        <artifactId>org.osgi.service.metatype.annotations</artifactId>
+        <version>1.4.0</version>
         <scope>provided</scope>
       </dependency>
       <dependency>
@@ -271,15 +257,33 @@ Bundle-DocURL:
         </plugin>
         <!-- Only the "all" modules declare this plugin. -->
         <plugin>
-          <groupId>com.day.jcr.vault</groupId>
-          <artifactId>content-package-maven-plugin</artifactId>
-          <version>1.0.6</version>
+          <groupId>io.wcm.maven.plugins</groupId>
+          <artifactId>wcmio-content-package-maven-plugin</artifactId>
+          <!-- The last version that runs on Java 11. -->
+          <version>2.3.0</version>
           <configuration>
-            <targetURL>http://${aem.host}:${aem.port}/crx/packmgr/service.jsp</targetURL>
+            <serviceURL>http://${aem.host}:${aem.port}/crx/packmgr/service</serviceURL>
+            <!-- AEM installs the inner packages later and restarts its Package Manager. Without
+                 this wait, the upload of the next package can get lost. -->
+            <bundleStatusURL>http://${aem.host}:${aem.port}/system/console/bundles/.json</bundleStatusURL>
+            <packageManagerInstallStatusURL>http://${aem.host}:${aem.port}/crx/packmgr/installstatus.jsp</packageManagerInstallStatusURL>
             <userId>${vault.user}</userId>
             <password>${vault.password}</password>
-            <failOnError>true</failOnError>
+            <force>true</force>
           </configuration>
+          <!-- Newer versions without known vulnerabilities. -->
+          <dependencies>
+            <dependency>
+              <groupId>com.fasterxml.jackson.core</groupId>
+              <artifactId>jackson-databind</artifactId>
+              <version>2.21.7</version>
+            </dependency>
+            <dependency>
+              <groupId>org.json</groupId>
+              <artifactId>json</artifactId>
+              <version>20261213</version>
+            </dependency>
+          </dependencies>
         </plugin>
       </plugins>
     </pluginManagement>
@@ -292,8 +296,8 @@ Bundle-DocURL:
         <pluginManagement>
           <plugins>
             <plugin>
-              <groupId>com.day.jcr.vault</groupId>
-              <artifactId>content-package-maven-plugin</artifactId>
+              <groupId>io.wcm.maven.plugins</groupId>
+              <artifactId>wcmio-content-package-maven-plugin</artifactId>
               <executions>
                 <execution>
                   <id>install-package</id>

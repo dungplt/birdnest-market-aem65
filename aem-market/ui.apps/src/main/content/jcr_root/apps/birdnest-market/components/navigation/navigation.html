@@ -1,0 +1,15 @@
+<nav class="bn-nav" data-sly-use.pages="com.birdnest.market.aem.market.models.MarketPages"
+     data-sly-set.language="${currentPage.language.toString}"
+     aria-label="${'market.nav.label' @ i18n, locale=language}">
+    <!--/* Safari drops the list role of a list without bullets, so the role is explicit. */-->
+    <ul role="list">
+        <li><a href="${pages.homeLink}"
+               aria-current="${pages.home ? 'page' : ''}">${'market.nav.home' @ i18n, locale=language}</a></li>
+        <li><a href="${pages.postsLink}" data-bn-nav="all"
+               aria-current="${pages.posts ? 'page' : ''}">${'market.nav.posts' @ i18n, locale=language}</a></li>
+        <li><a href="${pages.postsLink}?productCode=RAW_NEST"
+               data-bn-nav="RAW_NEST">${'market.nav.raw' @ i18n, locale=language}</a></li>
+        <li><a href="${pages.postsLink}?productCode=CLEANED_NEST"
+               data-bn-nav="CLEANED_NEST">${'market.nav.cleaned' @ i18n, locale=language}</a></li>
+    </ul>
+</nav>

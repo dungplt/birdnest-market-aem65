@@ -1,0 +1,8 @@
+<form class="bn-search" role="search" method="get"
+      data-sly-use.pages="com.birdnest.market.aem.market.models.MarketPages"
+      data-sly-use.search="field.html"
+      data-sly-set.language="${currentPage.language.toString}"
+      action="${pages.postsLink}">
+    <sly data-sly-call="${search.field @ language=language, postLink=pages.postLink}"></sly>
+    <button class="bn-button" type="submit">${'market.search.button' @ i18n, locale=language}</button>
+</form>

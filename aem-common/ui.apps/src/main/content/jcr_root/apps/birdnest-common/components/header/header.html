@@ -10,5 +10,8 @@
                        aria-current="${entry.current ? 'true' : ''}">${entry.name}</a></li>
             </ul>
         </nav>
+        <!--/* A site page component adds its navigation with the property siteNavigation. */-->
+        <sly data-sly-test="${component.properties.siteNavigation}"
+             data-sly-resource="${'navigation' @ resourceType=component.properties.siteNavigation, decoration=false}"></sly>
     </div>
 </header>

@@ -13,6 +13,64 @@
             sling:resourceType="wcm/core/components/policy/policy"
             mainContentSelector="main"/>
       </page>
+        <container jcr:primaryType="nt:unstructured">
+          <policy
+              jcr:primaryType="nt:unstructured"
+              jcr:title="Page content"
+              sling:resourceType="wcm/core/components/policy/policy"
+              components="[group:Birdnest Market]"/>
+        </container>
+        <carousel jcr:primaryType="nt:unstructured">
+          <policy
+              jcr:primaryType="nt:unstructured"
+              jcr:title="Advertisement banners"
+              sling:resourceType="wcm/core/components/policy/policy"
+              components="[/apps/birdnest-market/components/teaser]"/>
+        </carousel>
+        <title jcr:primaryType="nt:unstructured">
+          <policy
+              jcr:primaryType="nt:unstructured"
+              jcr:title="Title"
+              sling:resourceType="wcm/core/components/policy/policy"
+              allowedTypes="[h2,h3,h4]"
+              type="h2">
+            <cq:styleGroups jcr:primaryType="nt:unstructured">
+              <font jcr:primaryType="nt:unstructured" cq:styleGroupLabel="Font">
+                <cq:styles jcr:primaryType="nt:unstructured">
+                  <serif
+                      jcr:primaryType="nt:unstructured"
+                      cq:styleClasses="bn-font-serif"
+                      cq:styleId="bn-font-serif"
+                      cq:styleLabel="Serif"/>
+                  <mono
+                      jcr:primaryType="nt:unstructured"
+                      cq:styleClasses="bn-font-mono"
+                      cq:styleId="bn-font-mono"
+                      cq:styleLabel="Monospace"/>
+                </cq:styles>
+              </font>
+              <size jcr:primaryType="nt:unstructured" cq:styleGroupLabel="Size">
+                <cq:styles jcr:primaryType="nt:unstructured">
+                  <small
+                      jcr:primaryType="nt:unstructured"
+                      cq:styleClasses="bn-size-small"
+                      cq:styleId="bn-size-small"
+                      cq:styleLabel="Small"/>
+                  <large
+                      jcr:primaryType="nt:unstructured"
+                      cq:styleClasses="bn-size-large"
+                      cq:styleId="bn-size-large"
+                      cq:styleLabel="Large"/>
+                  <xlarge
+                      jcr:primaryType="nt:unstructured"
+                      cq:styleClasses="bn-size-xlarge"
+                      cq:styleId="bn-size-xlarge"
+                      cq:styleLabel="Extra large"/>
+                </cq:styles>
+              </size>
+            </cq:styleGroups>
+          </policy>
+        </title>
     </components>
   </birdnest-market>
 </jcr:root>

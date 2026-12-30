@@ -2,5 +2,9 @@
 <workspaceFilter version="1.0">
   <!-- Templates belong to the code. A deploy does not overwrite a page that exists. -->
   <filter root="/conf/birdnest-market" mode="replace"/>
+  <!-- merge skips all that a node in one file holds, so each node of a home page has its own file.
+       A deploy then adds each node that is missing, also a node that an author deleted. On a page
+       that exists, the added nodes go to the end of root in the order of the zip file, which is not
+       fixed. A new page gets the order of root/.content.xml. -->
   <filter root="/content/birdnest-market" mode="merge"/>
 </workspaceFilter>

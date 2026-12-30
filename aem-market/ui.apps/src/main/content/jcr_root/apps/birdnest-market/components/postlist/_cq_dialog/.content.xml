@@ -1,0 +1,266 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<jcr:root xmlns:sling="http://sling.apache.org/jcr/sling/1.0" xmlns:cq="http://www.day.com/jcr/cq/1.0"
+    xmlns:jcr="http://www.jcp.org/jcr/1.0" xmlns:nt="http://www.jcp.org/jcr/nt/1.0"
+    jcr:primaryType="nt:unstructured"
+    jcr:title="Post List"
+    sling:resourceType="cq/gui/components/authoring/dialog"
+    extraClientlibs="[birdnest-market.dialog]">
+  <content
+      jcr:primaryType="nt:unstructured"
+      sling:resourceType="granite/ui/components/coral/foundation/container">
+    <items jcr:primaryType="nt:unstructured">
+      <tabs
+          jcr:primaryType="nt:unstructured"
+          sling:resourceType="granite/ui/components/coral/foundation/tabs"
+          maximized="{Boolean}true">
+        <items jcr:primaryType="nt:unstructured">
+          <posts
+              jcr:primaryType="nt:unstructured"
+              jcr:title="Posts"
+              sling:resourceType="granite/ui/components/coral/foundation/container"
+              margin="{Boolean}true">
+            <items jcr:primaryType="nt:unstructured">
+              <column
+                  jcr:primaryType="nt:unstructured"
+                  sling:resourceType="granite/ui/components/coral/foundation/container">
+                <items jcr:primaryType="nt:unstructured">
+                  <display
+                      jcr:primaryType="nt:unstructured"
+                      sling:resourceType="granite/ui/components/coral/foundation/form/select"
+                      fieldLabel="Display type"
+                      name="./display">
+                    <items jcr:primaryType="nt:unstructured">
+                      <grid
+                          jcr:primaryType="nt:unstructured"
+                          text="Grid"
+                          value="grid"/>
+                      <carousel
+                          jcr:primaryType="nt:unstructured"
+                          text="Carousel"
+                          value="carousel"/>
+                    </items>
+                  </display>
+                  <source
+                      jcr:primaryType="nt:unstructured"
+                      sling:resourceType="granite/ui/components/coral/foundation/form/select"
+                      fieldLabel="Posts"
+                      name="./source">
+                    <items jcr:primaryType="nt:unstructured">
+                      <all
+                          jcr:primaryType="nt:unstructured"
+                          text="All posts"
+                          value="all"/>
+                      <store
+                          jcr:primaryType="nt:unstructured"
+                          text="Posts of one store (from the page address)"
+                          value="store"/>
+                    </items>
+                  </source>
+                  <tagCodes
+                      jcr:primaryType="nt:unstructured"
+                      sling:resourceType="granite/ui/components/coral/foundation/form/multifield"
+                      fieldLabel="Only posts with one of these tags"
+                      fieldDescription="No tag: all posts. Posts with more of these tags come first. Not used for the posts of one store.">
+                    <field
+                        jcr:primaryType="nt:unstructured"
+                        sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
+                        emptyText="Choose a tag"
+                        name="./tagCodes"/>
+                  </tagCodes>
+                  <tagCodesType
+                      jcr:primaryType="nt:unstructured"
+                      sling:resourceType="granite/ui/components/coral/foundation/form/hidden"
+                      name="./tagCodes@TypeHint"
+                      value="String[]"/>
+                  <postOrder
+                      jcr:primaryType="nt:unstructured"
+                      sling:resourceType="granite/ui/components/coral/foundation/form/select"
+                      fieldLabel="Order"
+                      fieldDescription="Not used when the search, filters and sort show, or for the posts of one store."
+                      name="./postOrder">
+                    <items jcr:primaryType="nt:unstructured">
+                      <newest
+                          jcr:primaryType="nt:unstructured"
+                          text="Newest first"
+                          value="NEWEST"/>
+                      <priority
+                          jcr:primaryType="nt:unstructured"
+                          text="Highest priority first, then newest"
+                          value="PRIORITY"/>
+                    </items>
+                  </postOrder>
+                  <fillPosts
+                      jcr:primaryType="nt:unstructured"
+                      sling:resourceType="granite/ui/components/coral/foundation/form/checkbox"
+                      name="./fillPosts"
+                      text="Fill empty places with other posts"
+                      fieldDescription="Used when too few posts have the tags. The other posts come after them, in the same order, without out-of-stock posts."
+                      value="{Boolean}true"
+                      uncheckedValue="{Boolean}false"/>
+                  <fillPostsType
+                      jcr:primaryType="nt:unstructured"
+                      sling:resourceType="granite/ui/components/coral/foundation/form/hidden"
+                      name="./fillPosts@TypeHint"
+                      value="Boolean"/>
+                  <limit
+                      jcr:primaryType="nt:unstructured"
+                      sling:resourceType="granite/ui/components/coral/foundation/form/numberfield"
+                      fieldLabel="Number of posts in the carousel"
+                      fieldDescription="A grid shows rows x columns. See the tab Layout."
+                      name="./limit"
+                      min="1"
+                      max="50"
+                      step="1"
+                      value="10"/>
+                  <limitType
+                      jcr:primaryType="nt:unstructured"
+                      sling:resourceType="granite/ui/components/coral/foundation/form/hidden"
+                      name="./limit@TypeHint"
+                      value="Long"/>
+                  <showTools
+                      jcr:primaryType="nt:unstructured"
+                      sling:resourceType="granite/ui/components/coral/foundation/form/checkbox"
+                      name="./showTools"
+                      text="Show search, filters, sort and pages"
+                      value="{Boolean}true"
+                      uncheckedValue="{Boolean}false"/>
+                  <showToolsType
+                      jcr:primaryType="nt:unstructured"
+                      sling:resourceType="granite/ui/components/coral/foundation/form/hidden"
+                      name="./showTools@TypeHint"
+                      value="Boolean"/>
+                </items>
+              </column>
+            </items>
+          </posts>
+          <layout
+              jcr:primaryType="nt:unstructured"
+              jcr:title="Layout"
+              sling:resourceType="granite/ui/components/coral/foundation/container"
+              margin="{Boolean}true">
+            <items jcr:primaryType="nt:unstructured">
+              <column
+                  jcr:primaryType="nt:unstructured"
+                  sling:resourceType="granite/ui/components/coral/foundation/container">
+                <items jcr:primaryType="nt:unstructured">
+                  <desktop
+                      jcr:primaryType="nt:unstructured"
+                      sling:resourceType="granite/ui/components/coral/foundation/form/fieldset"
+                      jcr:title="Desktop">
+                    <items jcr:primaryType="nt:unstructured">
+                      <desktopColumns
+                          jcr:primaryType="nt:unstructured"
+                          sling:resourceType="granite/ui/components/coral/foundation/form/numberfield"
+                          fieldLabel="Columns"
+                          name="./desktopColumns"
+                          min="1"
+                          max="6"
+                          step="1"
+                          value="5"/>
+                      <desktopColumnsType
+                          jcr:primaryType="nt:unstructured"
+                          sling:resourceType="granite/ui/components/coral/foundation/form/hidden"
+                          name="./desktopColumns@TypeHint"
+                          value="Long"/>
+                      <desktopRows
+                          jcr:primaryType="nt:unstructured"
+                          sling:resourceType="granite/ui/components/coral/foundation/form/numberfield"
+                          fieldLabel="Rows"
+                          fieldDescription="Not used by a carousel, which has one row."
+                          name="./desktopRows"
+                          min="1"
+                          max="8"
+                          step="1"
+                          value="2"/>
+                      <desktopRowsType
+                          jcr:primaryType="nt:unstructured"
+                          sling:resourceType="granite/ui/components/coral/foundation/form/hidden"
+                          name="./desktopRows@TypeHint"
+                          value="Long"/>
+                    </items>
+                  </desktop>
+                  <mobile
+                      jcr:primaryType="nt:unstructured"
+                      sling:resourceType="granite/ui/components/coral/foundation/form/fieldset"
+                      jcr:title="Mobile">
+                    <items jcr:primaryType="nt:unstructured">
+                      <mobileColumns
+                          jcr:primaryType="nt:unstructured"
+                          sling:resourceType="granite/ui/components/coral/foundation/form/numberfield"
+                          fieldLabel="Columns"
+                          name="./mobileColumns"
+                          min="1"
+                          max="3"
+                          step="1"
+                          value="2"/>
+                      <mobileColumnsType
+                          jcr:primaryType="nt:unstructured"
+                          sling:resourceType="granite/ui/components/coral/foundation/form/hidden"
+                          name="./mobileColumns@TypeHint"
+                          value="Long"/>
+                      <mobileRows
+                          jcr:primaryType="nt:unstructured"
+                          sling:resourceType="granite/ui/components/coral/foundation/form/numberfield"
+                          fieldLabel="Rows"
+                          fieldDescription="Not used by a carousel, or by a grid with pages, which has the same posts on each device."
+                          name="./mobileRows"
+                          min="1"
+                          max="16"
+                          step="1"
+                          value="5"/>
+                      <mobileRowsType
+                          jcr:primaryType="nt:unstructured"
+                          sling:resourceType="granite/ui/components/coral/foundation/form/hidden"
+                          name="./mobileRows@TypeHint"
+                          value="Long"/>
+                    </items>
+                  </mobile>
+                </items>
+              </column>
+            </items>
+          </layout>
+          <button
+              jcr:primaryType="nt:unstructured"
+              jcr:title="Button"
+              sling:resourceType="granite/ui/components/coral/foundation/container"
+              margin="{Boolean}true">
+            <items jcr:primaryType="nt:unstructured">
+              <column
+                  jcr:primaryType="nt:unstructured"
+                  sling:resourceType="granite/ui/components/coral/foundation/container">
+                <items jcr:primaryType="nt:unstructured">
+                  <showAllLink
+                      jcr:primaryType="nt:unstructured"
+                      sling:resourceType="granite/ui/components/coral/foundation/form/checkbox"
+                      name="./showAllLink"
+                      text="Show the button"
+                      value="{Boolean}true"
+                      uncheckedValue="{Boolean}false"/>
+                  <showAllLinkType
+                      jcr:primaryType="nt:unstructured"
+                      sling:resourceType="granite/ui/components/coral/foundation/form/hidden"
+                      name="./showAllLink@TypeHint"
+                      value="Boolean"/>
+                  <buttonText
+                      jcr:primaryType="nt:unstructured"
+                      sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
+                      fieldLabel="Text"
+                      emptyText="See all posts"
+                      name="./buttonText"
+                      fieldDescription="Leave empty to use the standard text in the language of the page."/>
+                  <buttonLink
+                      jcr:primaryType="nt:unstructured"
+                      sling:resourceType="granite/ui/components/coral/foundation/form/pathfield"
+                      fieldLabel="Link"
+                      rootPath="/content"
+                      name="./buttonLink"
+                      fieldDescription="Leave empty to open the page with all posts. If you type an address, press Tab before you save."/>
+                </items>
+              </column>
+            </items>
+          </button>
+        </items>
+      </tabs>
+    </items>
+  </content>
+</jcr:root>

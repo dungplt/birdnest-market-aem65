@@ -2,4 +2,5 @@
 <workspaceFilter version="1.0">
   <filter root="/apps/birdnest-market/clientlibs"/>
   <filter root="/apps/birdnest-market/components"/>
+  <filter root="/apps/birdnest-market/i18n"/>
 </workspaceFilter>

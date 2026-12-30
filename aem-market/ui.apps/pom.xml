@@ -27,6 +27,10 @@
           </repositoryStructurePackages>
         </configuration>
       </plugin>
+      <plugin>
+        <groupId>org.apache.sling</groupId>
+        <artifactId>htl-maven-plugin</artifactId>
+      </plugin>
     </plugins>
   </build>
   <dependencies>
